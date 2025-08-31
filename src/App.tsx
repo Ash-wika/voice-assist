@@ -8,7 +8,8 @@ import { RecommendationPanel } from './components/RecommendationPanel';
 import { StatusMessage } from './components/StatusMessage';
 import { SearchDisplay } from './components/SearchDisplay';
 import { AnalyticsPanel } from './components/AnalyticsPanel';
-import { ShoppingBag, Zap } from 'lucide-react';
+import { ShoppingBag} from 'lucide-react';
+import { Item } from './types/shopping';
 
 function App() {
   const [statusMessage, setStatusMessage] = useState<{
@@ -18,7 +19,7 @@ function App() {
   }>({ text: '', variant: 'info', visible: false });
   
   const [searchTerm, setSearchTerm] = useState('');
-  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [searchResults, setSearchResults] = useState<Item[]>([]);
 
   const {
     items,
@@ -26,7 +27,7 @@ function App() {
     createItem,
     deleteItem,
     markComplete,
-    resetList,
+    // resetList,
     executeSpeechCommand,
     findItems
   } = useShoppingManager();
@@ -47,6 +48,7 @@ function App() {
         const response = await executeSpeechCommand(transcript);
         displayStatus(response, 'success');
       }
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       displayStatus('Could not process that command', 'error');
     }
@@ -82,7 +84,6 @@ function App() {
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-4 rounded-3xl shadow-xl">
               <ShoppingBag className="w-10 h-10 text-white" />
             </div>
-            <Zap className="w-8 h-8 text-indigo-500 ml-3 animate-pulse" />
           </div>
           <h1 className="text-5xl font-extrabold bg-gradient-to-r from-blue-700 to-indigo-800 bg-clip-text text-transparent mb-3">
             Voice Shopping Assistant
